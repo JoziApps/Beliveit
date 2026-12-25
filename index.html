@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090611">
+  <title>BELIVEit - Kasi Confessions</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="gate" class="gate">
+    <div class="gate-card">
+      <div class="brand">BELIVE<span>it</span></div>
+      <p>This app generates adult-only fictional content. Confirm that you are 18 or older.</p>
+      <div class="gate-actions">
+        <button id="enterBtn" class="primary">I am 18+</button>
+        <button id="leaveBtn" class="secondary">Leave</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <header class="hero">
+      <div>
+        <div class="brand">BELIVE<span>it</span></div>
+        <p>Kasi confessions from South Africa</p>
+      </div>
+      <div class="mode-switch" aria-label="Generation mode">
+        <button id="modeConfessBtn" class="mode on">Confession</button>
+        <button id="modeAdviceBtn" class="mode">Seeking Advice</button>
+      </div>
+    </header>
+
+    <section class="controls" aria-label="Story controls">
+      <label>Province
+        <select id="provinceSel"></select>
+      </label>
+      <label>Kink / fetish
+        <select id="kinkSel"></select>
+      </label>
+      <label>Confession type
+        <select id="typeSel"></select>
+      </label>
+      <label>Gender
+        <select id="genderSel"></select>
+      </label>
+      <label class="prompt">Custom idea
+        <input id="promptInput" type="text" placeholder="Optional story idea">
+      </label>
+      <label class="upload">Reference image
+        <input id="imgInput" type="file" accept="image/*">
+      </label>
+      <img id="imgPrev" class="preview" alt="Uploaded reference preview">
+      <div class="generate-actions">
+        <button id="genBtn" class="primary">Generate 6</button>
+        <button id="megaBtn" class="secondary">Mega batch 10</button>
+      </div>
+    </section>
+
+    <div id="statusEl" aria-live="polite"></div>
+    <div id="posterWrap"></div>
+    <section id="cardsEl" class="cards" aria-live="polite"></section>
+
+    <section id="flowPanel" class="flow-panel">
+      <div class="flow-head">
+        <div>
+          <h2>Social flow</h2>
+          <div id="flowCount">0 queued</div>
+        </div>
+        <div class="channel-links">
+          <a id="chanWa1Btn" target="_blank" rel="noopener">WA 1</a>
+          <a id="chanWa2Btn" target="_blank" rel="noopener">WA 2</a>
+          <a id="chanIgBtn" target="_blank" rel="noopener">Instagram</a>
+          <a id="chanFetBtn" target="_blank" rel="noopener">FetLife</a>
+        </div>
+      </div>
+
+      <div class="flow-settings">
+        <label>WA 1
+          <input id="linkWa1Input" type="url">
+        </label>
+        <label>WA 2
+          <input id="linkWa2Input" type="url">
+        </label>
+        <label>Instagram
+          <input id="linkIgInput" type="url">
+        </label>
+        <label>FetLife
+          <input id="linkFetInput" type="url">
+        </label>
+      </div>
+
+      <div class="caption-switch">
+        <button id="capIgBtn" class="mode on">Instagram</button>
+        <button id="capWaBtn" class="mode">WhatsApp</button>
+        <button id="capFetBtn" class="mode">FetLife</button>
+        <button id="capXBtn" class="mode">X</button>
+      </div>
+
+      <div class="webhook">
+        <label>n8n / Make webhook
+          <input id="hookInput" type="url" placeholder="https://...">
+        </label>
+        <button id="hookSendBtn" class="secondary">Forward queue</button>
+        <span id="hookHint"></span>
+      </div>
+
+      <div id="flowQueue" class="flow-queue"></div>
+      <div class="flow-actions">
+        <button id="flowExportBtn" class="secondary">Export JSON</button>
+        <button id="flowClearBtn" class="secondary">Clear posted</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
